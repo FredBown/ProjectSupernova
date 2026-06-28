@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (
     QMainWindow,
@@ -9,6 +11,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 from ui.projector_window import ProjectorWindow
+from core.media_engine import MediaEngine
 
 
 class MainWindow(QMainWindow):
@@ -24,24 +27,18 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central)
 
         layout = QVBoxLayout()
-        layout.setSpacing(20)
 
         title = QLabel("PROJECT SUPERNOVA")
         title.setAlignment(Qt.AlignCenter)
-        title.setStyleSheet("""
-            font-size:28px;
-            font-weight:bold;
-        """)
+        title.setStyleSheet("font-size:28px; font-weight:bold;")
 
         status = QLabel("Status: READY")
         status.setAlignment(Qt.AlignCenter)
 
         self.start_button = QPushButton("Start Show")
-        self.settings_button = QPushButton("Settings")
         self.exit_button = QPushButton("Exit")
 
         self.start_button.setMinimumHeight(60)
-        self.settings_button.setMinimumHeight(60)
         self.exit_button.setMinimumHeight(60)
 
         self.start_button.clicked.connect(self.start_show)
@@ -51,7 +48,6 @@ class MainWindow(QMainWindow):
         layout.addWidget(status)
         layout.addStretch()
         layout.addWidget(self.start_button)
-        layout.addWidget(self.settings_button)
         layout.addWidget(self.exit_button)
 
         central.setLayout(layout)
@@ -68,3 +64,9 @@ class MainWindow(QMainWindow):
         else:
             self.projector.resize(800, 450)
             self.projector.show()
+
+        engine = MediaEngine(self.projector)
+
+        image = Path(__file__).resolve().parent.parent / "media" / "backgrounds" / "test_background.png"
+
+        engine.show_image(image)
