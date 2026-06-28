@@ -12,7 +12,6 @@ from PySide6.QtCore import Qt
 
 from ui.projector_window import ProjectorWindow
 from core.media_engine import MediaEngine
-from core.show_manager import ShowManager
 
 
 class MainWindow(QMainWindow):
@@ -23,6 +22,7 @@ class MainWindow(QMainWindow):
         self.resize(500, 500)
 
         self.projector = None
+        self.engine = None
 
         central = QWidget()
         self.setCentralWidget(central)
@@ -37,18 +37,22 @@ class MainWindow(QMainWindow):
         status.setAlignment(Qt.AlignCenter)
 
         self.start_button = QPushButton("Start Show")
+        self.dreams_button = QPushButton("Play Dreams")
         self.exit_button = QPushButton("Exit")
 
         self.start_button.setMinimumHeight(60)
+        self.dreams_button.setMinimumHeight(60)
         self.exit_button.setMinimumHeight(60)
 
         self.start_button.clicked.connect(self.start_show)
+        self.dreams_button.clicked.connect(self.play_dreams)
         self.exit_button.clicked.connect(self.close)
 
         layout.addWidget(title)
         layout.addWidget(status)
         layout.addStretch()
         layout.addWidget(self.start_button)
+        layout.addWidget(self.dreams_button)
         layout.addWidget(self.exit_button)
 
         central.setLayout(layout)
@@ -76,3 +80,6 @@ class MainWindow(QMainWindow):
 
         self.engine.load_folder(background_folder)
         self.engine.start_playlist(5000)
+
+    def play_dreams(self):
+        print("Dreams button pressed")
