@@ -12,6 +12,7 @@ from PySide6.QtCore import Qt
 
 from ui.projector_window import ProjectorWindow
 from core.media_engine import MediaEngine
+from core.show_manager import ShowManager
 
 
 class MainWindow(QMainWindow):
@@ -67,6 +68,19 @@ class MainWindow(QMainWindow):
 
         engine = MediaEngine(self.projector)
 
-        image = Path(__file__).resolve().parent.parent / "media" / "backgrounds" / "test_background.png"
+        show = ShowManager(
+            Path(__file__).resolve().parent.parent
+            / "shows"
+            / "default_show.json"
+        )
+
+        background = show.first_background()
+
+        image = (
+            Path(__file__).resolve().parent.parent
+            / "media"
+            / "backgrounds"
+            / background["file"]
+        )
 
         engine.show_image(image)
