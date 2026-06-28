@@ -66,21 +66,13 @@ class MainWindow(QMainWindow):
             self.projector.resize(800, 450)
             self.projector.show()
 
-        engine = MediaEngine(self.projector)
+        self.engine = MediaEngine(self.projector)
 
-        show = ShowManager(
-            Path(__file__).resolve().parent.parent
-            / "shows"
-            / "default_show.json"
-        )
-
-        background = show.first_background()
-
-        image = (
+        background_folder = (
             Path(__file__).resolve().parent.parent
             / "media"
             / "backgrounds"
-            / background["file"]
         )
 
-        engine.show_image(image)
+        self.engine.load_folder(background_folder)
+        self.engine.start_playlist(5000)
