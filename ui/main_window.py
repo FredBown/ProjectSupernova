@@ -1,0 +1,70 @@
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtWidgets import (
+    QMainWindow,
+    QWidget,
+    QVBoxLayout,
+    QLabel,
+    QPushButton,
+)
+from PySide6.QtCore import Qt
+
+from ui.projector_window import ProjectorWindow
+
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+
+        self.setWindowTitle("Project Supernova")
+        self.resize(500, 500)
+
+        self.projector = None
+
+        central = QWidget()
+        self.setCentralWidget(central)
+
+        layout = QVBoxLayout()
+        layout.setSpacing(20)
+
+        title = QLabel("PROJECT SUPERNOVA")
+        title.setAlignment(Qt.AlignCenter)
+        title.setStyleSheet("""
+            font-size:28px;
+            font-weight:bold;
+        """)
+
+        status = QLabel("Status: READY")
+        status.setAlignment(Qt.AlignCenter)
+
+        self.start_button = QPushButton("Start Show")
+        self.settings_button = QPushButton("Settings")
+        self.exit_button = QPushButton("Exit")
+
+        self.start_button.setMinimumHeight(60)
+        self.settings_button.setMinimumHeight(60)
+        self.exit_button.setMinimumHeight(60)
+
+        self.start_button.clicked.connect(self.start_show)
+        self.exit_button.clicked.connect(self.close)
+
+        layout.addWidget(title)
+        layout.addWidget(status)
+        layout.addStretch()
+        layout.addWidget(self.start_button)
+        layout.addWidget(self.settings_button)
+        layout.addWidget(self.exit_button)
+
+        central.setLayout(layout)
+
+    def start_show(self):
+        screens = QGuiApplication.screens()
+
+        self.projector = ProjectorWindow()
+
+        if len(screens) > 1:
+            second = screens[1]
+            self.projector.setGeometry(second.geometry())
+            self.projector.showFullScreen()
+        else:
+            self.projector.resize(800, 450)
+            self.projector.show()
